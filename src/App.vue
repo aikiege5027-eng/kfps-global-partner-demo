@@ -23,6 +23,7 @@ router.beforeEach((to, from) => {
 
 <template>
   <div class="stage">
+    <div class="edge-bar" :style="{ background: route.meta.bg || 'var(--bg-color-page)' }" aria-hidden="true"></div>
     <aside class="side-left">
       <div class="side-box">
         <h3>设计方案</h3>
