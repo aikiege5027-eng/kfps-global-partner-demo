@@ -1,0 +1,90 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body, #app { height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-primary);
+  background: var(--c-grey-700); /* 桌面预览外层:深色背景 #43464F */
+  -webkit-font-smoothing: antialiased;
+  /* 像原生 App:不可选中文字、不弹长按菜单、不出现整页橡皮筋 */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+input { -webkit-user-select: text; user-select: text; }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; border: 0; outline: 0; background: none; }
+
+/* 按压反馈 */
+button, .card { transition: transform 0.12s ease, opacity 0.12s ease; }
+button:active, .card:active { transform: scale(0.97); opacity: 0.85; }
+
+/* 桌面端:居中显示一个 375x812 的手机画布 */
+.stage { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 48px; padding: 24px; }
+.phone {
+  position: relative;
+  flex: none;
+  width: var(--screen-w);
+  height: var(--screen-h);
+  background: var(--bg-page);
+  overflow: hidden;
+  border-radius: 36px;
+  /* 8px 黑色外框 + 1px 浅一级描边,让外框在深色背景上看得出来 */
+  box-shadow: 0 0 0 8px #111, 0 0 0 9px var(--c-grey-600), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* 桌面端旁边的“手机扫码体验”提示 */
+.side-tip { width: 200px; display: flex; flex-direction: column; gap: 12px; color: var(--c-grey-350); font-size: 13px; line-height: 20px; }
+.side-tip h3 { font-size: 16px; color: var(--text-color-white); }
+.qr-slot { width: 160px; height: 160px; border: 1.5px dashed var(--c-grey-500); border-radius: var(--radius-lg); display: grid; place-items: center; text-align: center; padding: 12px; color: var(--c-grey-400); }
+.side-left { flex: none; width: 200px; height: var(--screen-h); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+/* 设计方案入口:与右侧二维码框同样的虚线框,顶部与手机对齐 */
+.side-box { width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px dashed var(--c-grey-500); border-radius: var(--radius-lg); color: var(--c-grey-350); font-size: 13px; line-height: 20px; }
+.side-box h3 { font-size: 16px; color: var(--text-color-white); }
+.side-link { color: var(--c-blue-300); text-decoration: none; }
+.side-link:hover { text-decoration: underline; }
+@media (max-width: 1100px) { .side-left { display: none; } }
+@media (max-width: 760px) { .side-tip { display: none; } }
+
+/* 手机宽度:铺满整个屏幕,使用安全区 */
+@media (max-width: 480px) {
+  :root { --home-indicator-h: env(safe-area-inset-bottom, 0px); --status-h: env(safe-area-inset-top, 0px); }
+  .stage { padding: 0; align-items: stretch; }
+  .phone { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
+}
+
+/* 页面容器:每个页面绝对定位铺满画布,方便做转场 */
+.page { position: absolute; inset: 0; background: var(--bg-page); }
+.view { position: absolute; inset: 0; padding-top: var(--status-h); display: flex; flex-direction: column; isolation: isolate; background: var(--bg-page); }
+.page-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.page-scroll::-webkit-scrollbar { display: none; }
+.has-tabbar .page-scroll { padding-bottom: calc(var(--tabbar-h) + var(--home-indicator-h) + 8px); }
+.view:not(.has-tabbar) .page-scroll { padding-bottom: calc(var(--home-indicator-h) + 16px); }
+
+/* 页面转场:push 进入详情,pop 返回,fade 切换 Tab */
+.push-enter-active, .push-leave-active, .pop-enter-active, .pop-leave-active { transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease; }
+.fade-enter-active, .fade-leave-active { transition: opacity 0.15s ease; }
+.push-enter-from { transform: translateX(100%); }
+.push-leave-to { transform: translateX(-25%); opacity: 0.6; }
+.pop-enter-from { transform: translateX(-25%); opacity: 0.6; }
+.pop-leave-to { transform: translateX(100%); }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+/* 转场中新页面压在上面,带一点阴影 */
+.push-enter-active, .pop-leave-active { z-index: 2; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.08); }
+@media (prefers-reduced-motion: reduce) {
+  .push-enter-active, .push-leave-active, .pop-enter-active, .pop-leave-active { transition: opacity 0.15s ease; }
+  .push-enter-from, .pop-enter-from, .push-leave-to, .pop-leave-to { transform: none; opacity: 0; }
+}
+
+/* 顶部蓝色渐变装饰(Figma 中是图片 Group 3331,暂用渐变替代) */
+.hero-bg {
+  position: absolute; left: 0; top: 0; width: 100%;
+  background: linear-gradient(180deg, #dfe8ff 0%, rgba(223, 232, 255, 0) 100%);
+  pointer-events: none; z-index: -1;
+}

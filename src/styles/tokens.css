@@ -1,0 +1,254 @@
+/*
+ * 设计令牌(临时)。数值取自 Figma 文件 global partner delivery。
+ * 等正式的颜色/字体/组件规范到位后,只需要改这个文件。
+ */
+:root {
+  /* 品牌与功能色 */
+  --color-primary: #1450f5;
+  --color-primary-bg: #f3f6fe;
+  --color-blue-5: #4373f7;
+  --color-orange-5: #fa9e33;
+  --color-green-4: #1ed273;
+  --color-purple-5: #7876fd;
+  --color-success: #1ed273;
+  --color-success-text: #16b662;
+  --color-warning: #f98600;
+  --color-danger: #f51414;
+
+  /* 文字 */
+  --text-primary: #141414;
+  --text-strong: #11161a;
+  --text-gray-3: #262e33;
+  --text-gray-5: #566066;
+  --text-secondary: #676a72;
+  --text-placeholder: #8f9195;
+
+  /* 背景与边框 */
+  --bg-page: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-blue-soft: #f7f9fe;
+  --border: #dfe1e8;
+  --border-tag-default: #c8cad0;
+
+  /* 字体 */
+  --font-sans: 'PingFang SC', 'SF Pro Text', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  --font-inter: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  /* 圆角 */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* 手机画布 */
+  --screen-w: 375px;
+  --screen-h: 812px;
+  --status-h: 44px;        /* 顶部状态栏 */
+  --tabbar-h: 56px;        /* TabBar:由内容撑开 8+40+8,这里仅供页面计算底部留白 */
+  --home-indicator-h: 34px; /* 底部 Bar(Home Indicator) */
+}
+
+/* ===== 以下由设计规范(Figma: Design Token-China)生成 ===== */
+:root {
+  /* 色阶:--c-<色系>-<色阶> */
+  --c-blue-900: #142041;
+  --c-blue-800: #142C6E;
+  --c-blue-700: #14389B;
+  --c-blue-600: #1444C8;
+  --c-blue-500: #1450F5;
+  --c-blue-400: #4373F7;
+  --c-blue-300: #7296F9;
+  --c-blue-200: #A1B9FB;
+  --c-blue-100: #D0DCFD;
+  --c-blue-70: #E7EDFE;
+  --c-blue-50: #F3F6FE;
+  --c-blue-10: #F8FAFF;
+  --c-green-900: #055B2E;
+  --c-green-800: #097B3F;
+  --c-green-700: #0F9950;
+  --c-green-600: #16B662;
+  --c-green-500: #1ED273;
+  --c-green-400: #4BDB8F;
+  --c-green-300: #66E6A2;
+  --c-green-200: #8CEEBA;
+  --c-green-100: #B2F5D2;
+  --c-green-50: #DBFBEA;
+  --c-orange-900: #660C05;
+  --c-orange-800: #8C250A;
+  --c-orange-700: #B34711;
+  --c-orange-600: #D97019;
+  --c-orange-550: #F98600;
+  --c-orange-500: #FFA023;
+  --c-orange-400: #FFB145;
+  --c-orange-300: #FFC168;
+  --c-orange-200: #FFD18D;
+  --c-orange-100: #FFE1B3;
+  --c-orange-50: #FFF1DB;
+  --c-red-ui-800: #620808;
+  --c-red-ui-700: #930C0C;
+  --c-red-ui-600: #C41010;
+  --c-red-ui-500: #F51414;
+  --c-red-ui-400: #F74343;
+  --c-red-ui-300: #F97272;
+  --c-red-ui-200: #FBA1A1;
+  --c-red-ui-100: #FDD0D0;
+  --c-red-ui-50: #FEF3F3;
+  --c-red-brand-900: #660721;
+  --c-red-brand-800: #8C0D1D;
+  --c-red-brand-700: #B31515;
+  --c-red-brand-600: #D9371D;
+  --c-red-brand-500: #FF5F28;
+  --c-red-brand-400: #FF7949;
+  --c-red-brand-300: #FF936B;
+  --c-red-brand-200: #FFAE8F;
+  --c-red-brand-100: #FFC9B5;
+  --c-red-brand-50: #FFE5DC;
+  --c-purple-900: #26258C;
+  --c-purple-800: #312FA9;
+  --c-purple-700: #3C3BC6;
+  --c-purple-600: #4947E2;
+  --c-purple-500: #5654FC;
+  --c-purple-400: #706EFF;
+  --c-purple-300: #8B8AFF;
+  --c-purple-200: #A7A6FF;
+  --c-purple-100: #C5C4FF;
+  --c-purple-50: #E3E3FF;
+  --c-yellow-800: #644800;
+  --c-yellow-700: #976D00;
+  --c-yellow-600: #C99100;
+  --c-yellow-500: #FBB500;
+  --c-yellow-400: #FCC433;
+  --c-yellow-300: #FDD366;
+  --c-yellow-200: #FDE199;
+  --c-yellow-100: #FEF0CC;
+  --c-grey-900: #000000;
+  --c-grey-800: #141414;
+  --c-grey-775: #1D1F26;
+  --c-grey-750: #262A33;
+  --c-grey-725: #333740;
+  --c-grey-700: #43464F;
+  --c-grey-600: #676A72;
+  --c-grey-500: #8F9195;
+  --c-grey-450: #ABADB2;
+  --c-grey-400: #C8CAD0;
+  --c-grey-350: #D5D7DE;
+  --c-grey-300: #DFE1E8;
+  --c-grey-250: #EAECF1;
+  --c-grey-200: #F2F4F7;
+  --c-grey-100: #F5F7FA;
+  --c-grey-50: #FAFBFC;
+  --c-grey-0: #FFFFFF;
+  /* 辅助背景色 */
+  --c-sand: #F3EEE6;
+  --c-sec-yellow: #FFE141;
+  --c-sec-light-blue: #D2F5FF;
+  --c-sec-pink: #FFCDD7;
+  --c-sec-green: #AAE1C8;
+}
+
+/* 文字样式:类名 .t-<名称>,PingFang SC */
+.t-foot-10-regular { font-family: var(--font-sans); font-weight: 400; font-size: 10px; line-height: 16px; }
+.t-foot-10-medium { font-family: var(--font-sans); font-weight: 500; font-size: 10px; line-height: 16px; }
+.t-foot-10-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 10px; line-height: 16px; }
+.t-foot-12-regular { font-family: var(--font-sans); font-weight: 400; font-size: 12px; line-height: 20px; }
+.t-foot-12-medium { font-family: var(--font-sans); font-weight: 500; font-size: 12px; line-height: 20px; }
+.t-foot-12-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 12px; line-height: 20px; }
+.t-body-14-regular { font-family: var(--font-sans); font-weight: 400; font-size: 14px; line-height: 22px; }
+.t-body-14-medium { font-family: var(--font-sans); font-weight: 500; font-size: 14px; line-height: 22px; }
+.t-body-14-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 14px; line-height: 22px; }
+.t-h7-16-regular { font-family: var(--font-sans); font-weight: 400; font-size: 16px; line-height: 24px; }
+.t-h7-16-medium { font-family: var(--font-sans); font-weight: 500; font-size: 16px; line-height: 24px; }
+.t-h7-16-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 16px; line-height: 24px; }
+.t-h6-18-regular { font-family: var(--font-sans); font-weight: 400; font-size: 18px; line-height: 26px; }
+.t-h6-18-medium { font-family: var(--font-sans); font-weight: 500; font-size: 18px; line-height: 26px; }
+.t-h6-18-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 18px; line-height: 26px; }
+.t-h5-20-regular { font-family: var(--font-sans); font-weight: 400; font-size: 20px; line-height: 28px; }
+.t-h5-20-medium { font-family: var(--font-sans); font-weight: 500; font-size: 20px; line-height: 28px; }
+.t-h5-20-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 20px; line-height: 28px; }
+.t-h4-24-regular { font-family: var(--font-sans); font-weight: 400; font-size: 24px; line-height: 32px; }
+.t-h4-24-medium { font-family: var(--font-sans); font-weight: 500; font-size: 24px; line-height: 32px; }
+.t-h4-24-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 24px; line-height: 32px; }
+.t-h3-28-regular { font-family: var(--font-sans); font-weight: 400; font-size: 28px; line-height: 36px; }
+.t-h3-28-medium { font-family: var(--font-sans); font-weight: 500; font-size: 28px; line-height: 36px; }
+.t-h3-28-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 28px; line-height: 36px; }
+.t-h2-30-regular { font-family: var(--font-sans); font-weight: 400; font-size: 30px; line-height: 44px; }
+.t-h2-30-medium { font-family: var(--font-sans); font-weight: 500; font-size: 30px; line-height: 44px; }
+.t-h2-30-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 30px; line-height: 44px; }
+.t-h1-38-regular { font-family: var(--font-sans); font-weight: 400; font-size: 38px; line-height: 56px; }
+.t-h1-38-medium { font-family: var(--font-sans); font-weight: 500; font-size: 38px; line-height: 56px; }
+.t-h1-38-semibold { font-family: var(--font-sans); font-weight: 600; font-size: 38px; line-height: 56px; }
+.t-headline-small { font-family: var(--font-sans); font-weight: 600; font-size: 24px; line-height: 32px; }
+.t-headline-medium { font-family: var(--font-sans); font-weight: 600; font-size: 28px; line-height: 36px; }
+.t-headline-large { font-family: var(--font-sans); font-weight: 600; font-size: 36px; line-height: 44px; }
+.t-display-medium { font-family: var(--font-sans); font-weight: 600; font-size: 48px; line-height: 56px; }
+.t-display-large { font-family: var(--font-sans); font-weight: 600; font-size: 64px; line-height: 72px; }
+
+/* ===== 语义颜色令牌(优先使用)。Figma: Variables Documentation - Design tokens,当前为浅色模式 ===== */
+:root {
+  /* brand 品牌色 */
+  --brand-color: #1450F5; /* 品牌主色,用于按钮、重点区域填充等 */
+  --brand-color-hover: #4373F7; /* 鼠标 hover 效果 */
+  --brand-color-active: #1444C8; /* 鼠标点击效果 */
+  --brand-color-disabled: #A1B9FB; /* 禁用效果 */
+  --brand-color-light: #F3F6FE; /* 品牌色浅色,用于次要按钮、标签、选中项背景等 */
+  --brand-color-light-hover: #D0DCFD; /* 品牌色浅色 hover 效果 */
+  --brand-color-light-active: #A1B9FB; /* 品牌色浅色点击效果 */
+  --brand-color-light-disabled: #F3F6FE; /* 品牌色浅色禁用效果 */
+  --brand-color-focus: #D0DCFD; /* 输入框、选择框等 focus 状态 */
+  /* success 成功 */
+  --success-color: #1ED273; /* 成功色,用于成功状态按钮、区域填充、标签背景等 */
+  --success-color-hover: #4BDB8F; /* 鼠标 hover 效果 */
+  --success-color-active: #16B662; /* 鼠标点击效果 */
+  --success-color-disabled: #8CEEBA; /* 禁用效果 */
+  --success-color-light: #DBFBEA; /* 成功色浅色,用于选中背景、标签背景、警告框背景等 */
+  --success-color-focus: #B2F5D2; /* 成功状态输入框、选择框等 focus 状态 */
+  /* warning 警告 */
+  --warning-color: #F98600; /* 警示色,用于警告状态按钮、区域填充、标签背景等 */
+  --warning-color-hover: #FFB145; /* 鼠标 hover 效果 */
+  --warning-color-active: #D97019; /* 鼠标点击效果 */
+  --warning-color-disabled: #FFD18D; /* 禁用效果 */
+  --warning-color-light: #FFF1DB; /* 警示色浅色,用于选中背景、标签背景、警告框背景等 */
+  --warning-color-focus: #FFE1B3; /* 警示状态输入框、选择框等 focus 状态 */
+  /* error 错误 */
+  --error-color: #F51414; /* 错误提示色,用于错误状态按钮、区域填充、标签背景等 */
+  --error-color-hover: #F74343; /* 鼠标 hover 效果 */
+  --error-color-active: #C41010; /* 鼠标点击效果 */
+  --error-color-disabled: #FBA1A1; /* 禁用效果 */
+  --error-color-light: #FEF3F3; /* 错误色浅色,用于选中背景、标签背景、警告框背景等 */
+  --error-color-focus: #FDD0D0; /* 错误状态输入框、选择框等 focus 状态 */
+  /* grey 背景与边框 */
+  --bg-color-page: #F5F7FA; /* 一级背景色(页面底) */
+  --bg-color-container: #FFFFFF; /* 二级背景色,卡片背景色 */
+  --bg-color-container-hover: #F5F7FA; /* 二级背景色,卡片 hover 状态,表格表头、斑马纹背景色 */
+  --bg-color-container-active: #DFE1E8; /* 二级背景色,卡片点击状态 */
+  --bg-color-secondarycontainer: #F5F7FA; /* 二级卡片背景色 */
+  --bg-color-secondarycontainer-hover: #DFE1E8; /* 二级卡片背景色 hover 状态 */
+  --bg-color-secondarycontainer-active: #C8CAD0; /* 二级卡片背景色点击状态 */
+  --bg-color-component: #F2F4F7; /* 次要按钮、标签、组件元素背景等 */
+  --bg-color-component-hover: #DFE1E8; /* 组件 hover 状态 */
+  --bg-color-component-active: #8F9195; /* 鼠标点击状态 */
+  --bg-color-component-disabled: #F2F4F7; /* 组件 disabled 状态 */
+  --component-stroke: #DFE1E8; /* 分割线 */
+  --component-border: #C8CAD0; /* 边框、描边 */
+  /* text 文字 */
+  --text-color-primary: #141414; /* 主要字体颜色 */
+  --text-color-secondary: #676A72; /* 次要字体颜色 */
+  --text-color-placeholder: #8F9195; /* 提示字体颜色 */
+  --text-color-disabled: #ABADB2; /* 禁用字体颜色 */
+  --text-color-white: #FFFFFF; /* 白色字体 */
+  --text-color-brand: #1450F5; /* 强调色字体颜色 */
+  --text-color-link: #1450F5; /* 链接字体颜色 */
+}
+
+/* ===== KFPS 开发专用稿(Connect 页)使用的颜色。不在 China 语义令牌里,待与设计师对齐后再并入 ===== */
+:root {
+  --kfps-gray-1: #11161a;   /* 区块标题 */
+  --kfps-gray-3: #262e33;   /* 卡片文字、页面大标题 */
+  --kfps-gray-5: #566066;   /* 副标题 */
+  --kfps-bg-blue2: #f7f9fe; /* 功能卡片底色 */
+  --kfps-blue-5: #4373f7;   /* 工具图标:蓝(= --c-blue-400) */
+  --kfps-orange-5: #fa9e33; /* 工具图标:橙 */
+  --kfps-purple-5: #7876fd; /* 工具图标:紫 */
+}
