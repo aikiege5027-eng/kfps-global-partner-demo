@@ -46,8 +46,8 @@ router.beforeEach((to, from) => {
 
     <aside class="side-tip">
       <h3>用手机体验</h3>
-      <div class="qr-slot">二维码<br />发布到 GitHub 后放在这里</div>
-      <p>手机打开链接后,点“分享 → 添加到主屏幕”,即可全屏像 App 一样使用。</p>
+      <div class="qr-slot"><img :src="base + 'qr.svg'" alt="扫码体验" /></div>
+      <p>手机扫码打开后,点“分享 → 添加到主屏幕”,即可全屏像 App 一样使用。</p>
     </aside>
   </div>
 </template>
