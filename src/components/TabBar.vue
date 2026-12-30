@@ -32,11 +32,12 @@ const tabs = [
 </template>
 
 <style scoped>
-.tabbar { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: var(--home-indicator-h); background: var(--bg-color-container); z-index: 10; }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: var(--tabbar-pad-b, var(--home-indicator-h)); background: var(--bg-color-container); z-index: 10; }
 .items { padding: 8px; display: flex; gap: 8px; border-top: 0.5px solid var(--component-stroke); }
 .item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 16px; border-radius: 24px; text-decoration: none; color: var(--text-color-primary); font-size: 10px; line-height: 16px; font-weight: 400; }
 .item.on { background: var(--brand-color-light); color: var(--brand-color); font-weight: 600; border-radius: var(--radius-pill); }
 .ico { display: block; width: 20px; height: 20px; line-height: 0; }
 .ico :deep(svg) { width: 20px; height: 20px; display: block; }
+@media (max-width: 480px) { .tabbar { --tabbar-pad-b: max(calc(var(--home-indicator-h) - 14px), 8px); } } /* 真机:底部留白收紧,标签更靠近底边 */
 /* 底部 Bar 由 HomeIndicator 组件统一绘制,这里只留出它的高度 */
 </style>
