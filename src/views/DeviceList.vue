@@ -29,7 +29,7 @@ const statusTheme = { Online: 'success', Offline: 'warning', Unprovisioned: 'def
 </script>
 
 <template>
-  <div class="hero-bg" :style="{ height: '125px', backgroundImage: `url(${hero})`, backgroundSize: '100% 100%' }" />
+  <div class="hero-bg" :style="{ height: '125px', backgroundImage: `url(${hero})`, backgroundSize: '100% 100%', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0, #000 48px)', maskImage: 'linear-gradient(to bottom, transparent 0, #000 48px)' }" />
   <NavBar :title="t('device.title')" :back="false" transparent />
   <div class="page-scroll">
     <div class="search">

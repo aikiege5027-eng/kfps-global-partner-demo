@@ -4,7 +4,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 // meta.tab: 底部 TabBar 高亮项;没有 tab 的页面不显示 TabBar。meta.bg: 页面底色(默认 bg-color-page)
 const routes = [
   { path: '/', redirect: '/device' },
-  { path: '/device', name: 'device', component: () => import('../views/DeviceList.vue'), meta: { tab: 'device', edge: 'linear-gradient(90deg, rgb(239, 249, 246), rgb(233, 239, 251))' } },
+  { path: '/device', name: 'device', component: () => import('../views/DeviceList.vue'), meta: { tab: 'device' } },
   { path: '/device/:id', name: 'device-detail', component: () => import('../views/DeviceDetail.vue') },
   // 连接页和实际 App 一致:全屏页,没有底部导航(没有 meta.tab),左上角返回
   { path: '/connect', name: 'connect', component: () => import('../views/Connect.vue'), meta: { bg: 'var(--bg-color-container)' } },
