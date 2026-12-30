@@ -15,11 +15,13 @@ defineProps({
   transparent: Boolean,
 })
 const router = useRouter()
+// 没有上一页(例如直接打开或刷新后停在二级页)时,返回到设备页,避免“点不动”
+const goBack = () => (window.history.state && window.history.state.back ? router.back() : router.replace('/device'))
 </script>
 
 <template>
   <header class="navbar" :class="{ transparent }">
-    <button v-if="back" class="back" aria-label="Back" @click="router.back()">
+    <button v-if="back" class="back" aria-label="Back" @click="goBack">
       <img :src="iconBack" alt="" width="24" height="24" />
     </button>
     <h1 v-if="title" :class="type">{{ title }}</h1>
