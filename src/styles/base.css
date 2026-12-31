@@ -16,10 +16,10 @@ body {
   overscroll-behavior: none;
   touch-action: manipulation;
 }
-input { -webkit-user-select: text; user-select: text; }
+input, textarea { -webkit-user-select: text; user-select: text; }
 
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-input { font: inherit; color: inherit; border: 0; outline: 0; background: none; }
+input, textarea { font: inherit; color: inherit; border: 0; outline: 0; background: none; }
 
 /* 按压反馈 */
 button, .card { transition: transform 0.12s ease, opacity 0.12s ease; }
@@ -44,10 +44,30 @@ button:active, .card:active { transform: scale(0.97); opacity: 0.85; }
 .side-tip h3 { font-size: 16px; color: var(--text-color-white); }
 .qr-slot img { width: 100%; height: 100%; display: block; border-radius: 6px; }
 .qr-slot { width: 160px; height: 160px; border: 1.5px dashed var(--c-grey-500); border-radius: var(--radius-lg); display: grid; place-items: center; text-align: center; padding: 8px; background: #fff; color: var(--c-grey-400); }
-.side-left { flex: none; width: 200px; height: var(--screen-h); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.side-left { flex: none; width: 200px; height: var(--screen-h); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 16px; }
 /* 设计方案入口:与右侧二维码框同样的虚线框,顶部与手机对齐 */
 .side-box { width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px dashed var(--c-grey-500); border-radius: var(--radius-lg); color: var(--c-grey-350); font-size: 13px; line-height: 20px; }
 .side-box h3 { font-size: 16px; color: var(--text-color-white); }
+.sim-box { width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--radius-lg); background: var(--bg-color-container); }
+.sim-head { display: flex; align-items: center; justify-content: space-between; }
+.sim-box h3 { font-size: 16px; line-height: 24px; color: var(--text-color-primary); }
+.stage { position: relative; }
+.lang-switch { position: absolute; top: 16px; right: 24px; display: flex; padding: 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+.lang-switch button { height: 28px; padding: 0 14px; border-radius: 999px; font-size: 13px; line-height: 20px; color: var(--c-grey-350); }
+.lang-switch button.on { background: var(--bg-color-container); color: var(--text-color-primary); font-weight: 500; }
+@media (max-width: 480px) { .lang-switch { display: none; } }
+/* 模拟乘梯的说明:场景设定(灰底小条)+ 六个步骤(带序号)+ 使用提示(品牌色小字) */
+.sim-setup { padding: 8px 10px; border-radius: 6px; background: var(--bg-color-secondarycontainer); font-size: 12px; line-height: 18px; color: var(--text-color-secondary); }
+.sim-steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 6px; }
+.sim-steps li { counter-increment: step; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 18px; color: var(--text-color-primary); }
+.sim-steps li::before { content: counter(step); flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-color-light); color: var(--brand-color); font-size: 11px; line-height: 18px; font-weight: 600; text-align: center; }
+.sim-note { font-size: 12px; line-height: 18px; color: var(--brand-color); }
+.sim-btns { display: flex; gap: 8px; }
+.sim-btn { flex: 1; min-width: 0; height: 32px; padding: 5px 8px; border-radius: 6px; background: var(--bg-color-component); color: var(--text-color-primary); font-size: 14px; line-height: 22px; font-weight: 500; white-space: nowrap; }
+.sim-btn.primary { background: var(--brand-color); color: var(--text-color-white); }
+.sim-btn:disabled { background: var(--bg-color-component-disabled); color: var(--text-color-disabled); cursor: not-allowed; }
+.sim-btn.primary:disabled { background: var(--brand-color-disabled); color: var(--text-color-white); }
+.sim-btn:not(:disabled):active { opacity: 0.8; }
 .side-link { color: var(--c-blue-300); text-decoration: none; }
 .side-link:hover { text-decoration: underline; }
 @media (max-width: 1100px) { .side-left { display: none; } }

@@ -5,8 +5,10 @@
 import { useRouter } from 'vue-router'
 import iconBack from '../assets/icons/chevron-left.svg'
 
-defineProps({
+const props = defineProps({
   title: String,
+  // backTo:返回到指定页面(replace),不按浏览历史返回;不传则按历史返回
+  backTo: String,
   // leftArrow:是否显示返回箭头;Tab 一级页面不显示
   back: { type: Boolean, default: true },
   // type:middle 标题居中(默认) / left 标题靠左(x=44)
@@ -16,7 +18,7 @@ defineProps({
 })
 const router = useRouter()
 // 没有上一页(例如直接打开或刷新后停在二级页)时,返回到设备页,避免“点不动”
-const goBack = () => (window.history.state && window.history.state.back ? router.back() : router.replace('/device'))
+const goBack = () => (props.backTo ? router.replace(props.backTo) : window.history.state && window.history.state.back ? router.back() : router.replace('/device'))
 </script>
 
 <template>

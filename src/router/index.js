@@ -8,6 +8,11 @@ const routes = [
   { path: '/device/:id', name: 'device-detail', component: () => import('../views/DeviceDetail.vue') },
   // 连接页和实际 App 一致:全屏页,没有底部导航(没有 meta.tab),左上角返回
   { path: '/connect', name: 'connect', component: () => import('../views/Connect.vue'), meta: { bg: 'var(--bg-color-container)' } },
+  // UST:非通力梯调试工具,从连接页的 Universal Service Tool 卡片进入(内容待设计)
+  { path: '/connect/ust', name: 'ust', component: () => import('../views/UstHome.vue'), meta: { bg: 'var(--bg-color-container)' } },
+  { path: '/connect/ust/connecting', name: 'ust-connecting', component: () => import('../views/UstConnecting.vue'), meta: { bg: 'var(--bg-color-container)', noAnim: true } },
+  { path: '/connect/ust/unit', name: 'ust-unit', component: () => import('../views/UstUnit.vue') },
+  { path: '/connect/ust/unit/edit', name: 'ust-edit', component: () => import('../views/UstEdit.vue'), meta: { bg: 'var(--bg-color-container)' } },
   { path: '/connect/method', name: 'connect-method', component: () => import('../views/ConnectMethod.vue') },
   { path: '/demo/action-sheet', name: 'demo-action-sheet', component: () => import('../views/DemoActionSheet.vue') },
   { path: '/connect/sort', name: 'connect-sort', component: () => import('../views/ConnectSort.vue'), meta: { bg: 'var(--bg-color-container)' } },

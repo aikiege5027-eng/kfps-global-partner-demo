@@ -1,4 +1,5 @@
 <script setup>
+import { ustSession, cableConnected } from '../data/sim'
 // 连接页。功能区域取自实际 App(Ver 3.17.0):顶部“问题反馈”+机器人+AI;设备连接(KCE / 群控 / LCE / 扶梯);
 // 工具管理(右侧“功能排序”,15 个工具)。版式和图标沿用 Figma「KFPS开发专用」(node 29437:20250)。
 // 间距和卡片尺寸按实际 App 实测(实际 App 屏宽 360dp,左右边距 24):卡片高 76、行距 12、列距 16,区块间距 52,首个区块距欢迎语 52,设备类别图标约 21dp,单行工具图标约 22dp。
@@ -53,7 +54,7 @@ const toneVar = { purple: 'var(--kfps-purple-5)', orange: 'var(--kfps-orange-5)'
           </button>
         </div>
         <!-- 非通力梯:UST(Universal Service Tool),通栏卡,与上面四张卡间距一致(12) -->
-        <button class="card dev ust">
+        <button class="card dev ust" @click="router.push(ustSession && cableConnected ? '/connect/ust/unit' : '/connect/ust')">
           <span class="ico36"><img class="ust-ico" :src="ustCable" alt="" /></span>
           <span class="name">{{ t('type.ust') }}</span>
         </button>

@@ -16,7 +16,7 @@ inclusion: always
 | 1. 颜色 | 🔑 Design Tokens(语义令牌优先;色阶为 Light-Primitives) | 已定义,页面只实现浅色 |
 | 2. 字体 | ✏️ Typography | 已定义 |
 | 3. 图标 | 💰Icon | 已定义(清单见 `design-system-icons.md`) |
-| 4. 组件 | China Design system for mobile(Figma 文件 EwHKttY9aJIOS7TM3RqGoW) | 已写入 9 个 App 已用组件 + Switch、ActionSheet + 2 个系统栏(StatusBar、HomeIndicator,来自 KFPS Mobile),其余约 45 个未写入 |
+| 4. 组件 | China Design system for mobile(Figma 文件 EwHKttY9aJIOS7TM3RqGoW) | 已写入 9 个 App 已用组件 + Switch、ActionSheet、Tabs、Dialog、Progress、Input、Textarea、Calendar、DateTimePicker、NoticeBar、Collapse + 2 个系统栏(StatusBar、HomeIndicator,来自 KFPS Mobile),其余约 38 个未写入 |
 
 Figma 里还有 Shadows、Radius、Data Visualization、Illustration 和深色主题(Dark-Primitives),**尚未提取**,需要时再补。
 
@@ -244,21 +244,30 @@ Connect 页的功能区域以实际 App(Ver 3.17.0 录屏和截图)为准,内容
 | StatusBar 顶部状态栏 | `components/statusbar.md` | KFPS Mobile `I296:2962;1:374` | 所有页面最顶部(App.vue 统一提供) | `src/components/StatusBar.vue` |
 | NavBar 导航栏 | `components/navbar.md` | 24386:5240 | 所有页面顶部(唯一标题栏入口,见“页面约定”) | `src/components/NavBar.vue` |
 | TabBar 底部标签栏 | `components/tabbar.md` | 24386:5242 | 三个 Tab 页底部(唯一底部栏入口,见“页面约定”) | `src/components/TabBar.vue` |
+| Tabs 选项卡 | `components/tabs.md` | 24386:5243 | 暂无(`src/components/Tabs.vue` 已实现 normal / tag 主题,UST 页面试用后移除) | `src/components/Tabs.vue` |
+| Dialog 对话框 | `components/dialog.md` | 24386:5278 | UST 点 Connect 后的 USB 访问确认 | `src/components/Dialog.vue` |
+| Progress 进度条 | `components/progress.md` | 24386:5271 | UST 连接进程页(用的是业务稿自己的 4px 进度条,不是这个组件) | 无(页面内联) |
+| Input 输入框 | `components/input.md` | 24386:5249 | UST 编辑设备信息页(KEN、Address、OEM Serial No.) | `src/components/Input.vue` |
+| Textarea 多行文本框 | `components/textarea.md` | 24386:5257 | UST 编辑设备信息页(Location Note) | `src/components/Textarea.vue` |
+| NoticeBar 公告栏 | `components/noticebar.md` | 24386:5282 | UST Unit Info 页 Control System 卡片里的提示(目前内联,未用组件) | 无(`src/views/UstUnit.vue` 内联 `.tip`) |
 | HomeIndicator 底部 Bar | `components/homeindicator.md` | KFPS Mobile `296:3003` | 所有页面最底部(App.vue 统一提供) | `src/components/HomeIndicator.vue` |
 | Search 搜索框 | `components/search.md` | 24386:5253 | Device 页 | `src/views/DeviceList.vue` 内联 |
 | Tag 标签 | `components/tag.md` | 24386:5275 | 设备状态、24/7 | `src/components/Tag.vue` |
 | Cell 单元格 | `components/cell.md` | 24386:5263 | 个人中心列表 | `src/views/Profile.vue` 内联 |
 | Avatar 头像 | `components/avatar.md` | 24386:5260 | 个人中心账号行 | `src/views/Profile.vue` 内联 |
+| Calendar 日历 | `components/calendar.md` | 24386:5262 | UST Fault Log 日期时间筛选(可选择时间区间) | `src/components/Calendar.vue` |
+| Collapse 折叠面板 | `components/collapse.md` | 24386:5265 | UST Parameters 参数分类(卡片样式、手风琴式) | `src/components/Collapse.vue` |
+| DateTimePicker 时间选择器 | `components/datetimepicker.md` | 24386:5248 | 暂未使用 | 无 |
 | Switch 开关 | `components/switch.md` | 26642:6479 | 个人中心“深色模式” | `src/components/Switch.vue` |
 | ActionSheet 动作面板 | `components/actionsheet.md` | 24386:5277 | 个人中心“语言”选择(另有演示页 `/#/demo/action-sheet`) | `src/components/ActionSheet.vue` |
 
 ### 尚未写入的组件库页面(需要时再补)
 
 - 基础:Fab 悬浮按钮
-- 导航:BackTop、Drawer、Indexes、SideBar、Steps、Tabs
-- 输入:Calendar、Cascader、Checkbox、DateTimePicker、Input、Picker、Rate、Radio、Slider、Stepper、Textarea、Upload、TreeSelect
-- 数据展示:Badge、Collapse、CountDown、DropdownMenu、Empty、Footer、Grid、Image、ImageViewer、Progress、Result、Skeleton、Swiper
-- 反馈:Dialog、Loading、Message、NoticeBar、Popup、PullDownRefresh、SwipeCell、Toast
+- 导航:BackTop、Drawer、Indexes、SideBar、Steps
+- 输入:Cascader、Checkbox、Picker、Rate、Radio、Slider、Stepper、Upload、TreeSelect
+- 数据展示:Badge、CountDown、DropdownMenu、Empty、Footer、Grid、Image、ImageViewer、Result、Skeleton、Swiper
+- 反馈:Loading、Message、Popup、PullDownRefresh、SwipeCell、Toast
 - 其他页面:Styles 全局样式、Template 页面模版、手势模版
 
 ### 业务稿与组件库不一致(待设计师确认)

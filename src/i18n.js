@@ -18,7 +18,7 @@ export const locales = [
 ]
 
 const messages = {
-  zh: { 'common.cancel': '取消', 'tab.device': '设备', 'tab.connect': '连接', 'tab.profile': '我的', 'profile.title': '个人信息', 'profile.feedback': '问题反馈', 'profile.language': '语言', 'profile.darkMode': '深色模式', 'profile.version': '应用版本', 'profile.logout': '退出登录',
+  zh: { 'demo.design': '设计方案', 'demo.compare': 'UST 入口方案对比 ↗', 'demo.sim': '模拟操作', 'demo.insert': '插入线缆', 'demo.unplug': '拔出线缆', 'demo.ride': '模拟乘梯', 'demo.rideSetup': '物理 2 层 · 楼层标签 -1 / 1 · 单门 · 乘客约 66 kg', 'demo.step1': '电梯在 1 楼,乘客在 -1 楼呼梯', 'demo.step2': '下行到 -1 楼', 'demo.step3': '开门,乘客进入,载重逐渐上升', 'demo.step4': '关门,上行到 1 楼', 'demo.step5': '开门,乘客离开,载重逐渐下降', 'demo.step6': '关门,结束', 'demo.rideNote': '请先切到 Status 页再开始', 'demo.start': '开始乘梯', 'demo.reset': '复位', 'demo.qrTitle': '用手机体验', 'demo.qrHint': '手机扫码打开后,点“分享 → 添加到主屏幕”,即可全屏像 App 一样使用。', 'common.cancel': '取消', 'tab.device': '设备', 'tab.connect': '连接', 'tab.profile': '我的', 'profile.title': '个人信息', 'profile.feedback': '问题反馈', 'profile.language': '语言', 'profile.darkMode': '深色模式', 'profile.version': '应用版本', 'profile.logout': '退出登录',
     'connect.feedback': '问题反馈',
     'connect.welcome': 'Hi，欢迎使用KFPS',
     'connect.select': '请选择访问的功能模块',
@@ -62,7 +62,7 @@ const messages = {
     'device.device247': '24/7设备',
     'device.onlineRate': '在线率',
     'device.type': '设备类型' },
-  en: { 'common.cancel': 'Cancel', 'tab.device': 'Device', 'tab.connect': 'Connect', 'tab.profile': 'Profile', 'profile.title': 'Profile', 'profile.feedback': 'Feedback', 'profile.language': 'Language', 'profile.darkMode': 'Dark Mode', 'profile.version': 'App Version', 'profile.logout': 'Log Out',
+  en: { 'demo.design': 'Design options', 'demo.compare': 'Compare UST entry options ↗', 'demo.sim': 'Simulate actions', 'demo.insert': 'Plug in', 'demo.unplug': 'Unplug', 'demo.ride': 'Simulate a ride', 'demo.rideSetup': '2 physical floors · labels -1 / 1 · single door · passenger ~66 kg', 'demo.step1': 'Car is at floor 1; the passenger calls from -1', 'demo.step2': 'Car travels down to -1', 'demo.step3': 'Door opens, passenger boards, load rises gradually', 'demo.step4': 'Door closes, car travels up to 1', 'demo.step5': 'Door opens, passenger leaves, load drops gradually', 'demo.step6': 'Door closes, done', 'demo.rideNote': 'Switch to the Status tab before starting', 'demo.start': 'Start ride', 'demo.reset': 'Reset', 'demo.qrTitle': 'Try it on your phone', 'demo.qrHint': 'Scan with your phone, then tap “Share → Add to Home Screen” to run it full screen like an app.', 'common.cancel': 'Cancel', 'tab.device': 'Device', 'tab.connect': 'Connect', 'tab.profile': 'Profile', 'profile.title': 'Profile', 'profile.feedback': 'Feedback', 'profile.language': 'Language', 'profile.darkMode': 'Dark Mode', 'profile.version': 'App Version', 'profile.logout': 'Log Out',
     'connect.feedback': 'Problem feedback',
     'connect.welcome': 'Hi， Welcome to KFPS',
     'connect.select': 'Please select the functional module',
